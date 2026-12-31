@@ -1,22 +1,43 @@
-# Prompt Matrix Runner
+# prompt-matrix-runner
 
-![Prompt Matrix Runner cover](assets/readme-cover.svg)
+Expands a prompt template into every combination of its variables and checks each result.
 
-Expand prompt templates into deterministic test matrices.
+## Install
 
-`Python`
-
-## Start here
+Requires Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/mertefekurt/prompt-matrix-runner.git
 cd prompt-matrix-runner
-python -m pip install -e ".[dev]"
+python -m pip install .
+```
+
+## Example
+
+```bash
 prompt-matrix-runner examples/matrix.json --preview
 ```
 
-## Repository
+```text
+[ok] variant 1: Classify refund request for a trial customer.
+[ok] variant 2: Classify refund request for a enterprise customer.
+[ok] variant 3: Classify service outage for a trial customer.
+[ok] variant 4: Classify service outage for a enterprise customer.
+```
 
-[Open the source on GitHub →](https://github.com/mertefekurt/prompt-matrix-runner)
+## Details
 
-[MIT License](LICENSE)
+- The manifest contains a `template`, its `variables`, and optional `expect` rules for required or forbidden text.
+- `--json` prints every variant with its values and errors.
+- It only builds and checks prompts. It does not send them to a model.
+
+## Development
+
+```bash
+python -m pip install -e ".[dev]"
+pytest
+```
+
+## License
+
+[MIT](LICENSE)
